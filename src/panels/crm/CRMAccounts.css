@@ -1,0 +1,76 @@
+.crm-accounts-page { min-height: calc(100vh - 160px); margin: -28px -32px -44px; color: #383b44; background: #fff; }
+.crm-accounts-header { min-height: 68px; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; border-bottom: 1px solid #e1e5ee; background: #f8f9fd; }
+.crm-accounts-header h1 { margin: 0 0 4px; font-size: 23px; font-weight: 400; }
+.crm-accounts-header nav { display: flex; gap: 20px; height: 30px; }
+.crm-accounts-header nav button { padding: 0 1px; border: 0; border-bottom: 2px solid transparent; color: #8290b2; background: transparent; font-size: 12px; }
+.crm-accounts-header nav button.active { border-bottom-color: #3862ef; color: #353943; }
+.crm-accounts-actions { display: flex; align-items: center; gap: 14px; }
+.crm-accounts-actions > button:not(.crm-create-button) { padding: 5px; border: 0; color: #8190b5; background: transparent; font-size: 21px; }
+.crm-accounts-actions .crm-create-button { min-height: 36px; padding: 0 18px; }
+.crm-accounts-tools { min-height: 73px; display: flex; align-items: center; gap: 9px; padding: 0 20px; }
+.crm-account-search { width: 240px; }
+.crm-account-search input { width: 100%; height: 35px; padding: 0 12px; border: 1px solid #dfe3ed; border-radius: 5px; outline-color: #8ca0f8; color: #424550; font: inherit; font-size: 12px; }
+.crm-account-search input::placeholder { color: #8290b2; }
+.crm-account-filter { width: 39px; height: 35px; display: grid; place-items: center; border: 0; border-radius: 4px; color: white; background: #3862ef; }
+.crm-account-add-field { display: grid; place-items: center; padding: 5px; border: 0; color: #8290b2; background: transparent; }
+.crm-accounts-tools-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.crm-accounts-tools-right select { height: 35px; min-width: 148px; padding: 0 12px; border: 0; border-radius: 5px; color: #555a66; background: #f1f2f7; font: inherit; font-size: 12px; }
+.crm-accounts-tools-right button { padding: 5px; border: 0; color: #8190b5; background: transparent; font-size: 20px; }
+.crm-accounts-table-wrap { position: relative; overflow: auto; margin: 0 20px; border: 1px solid #e1e5ee; border-radius: 5px; background: #fff; }
+.crm-accounts-table-wrap table { width: 100%; min-width: 930px; border-collapse: collapse; }
+.crm-accounts-table-wrap th { height: 48px; padding: 0 12px; border-bottom: 1px solid #e1e5ee; color: #333741; background: #f3f4f9; text-align: left; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.crm-accounts-table-wrap td { position: relative; height: 40px; padding: 4px 12px; border-bottom: 1px solid #e1e5ee; color: #3f424b; font-size: 11px; white-space: nowrap; }
+.crm-accounts-table-wrap tbody tr:last-child td { border-bottom: 0; }
+.crm-accounts-table-wrap .check-col { width: 43px; text-align: center; }
+.crm-accounts-table-wrap input[type=checkbox] { width: 17px; height: 17px; margin: 0; accent-color: #3862ef; vertical-align: middle; }
+.crm-accounts-table-wrap .account-kind { width: 52px; color: #8290b2; }
+.account-name-edit { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0; border: 0; color: inherit; background: transparent; text-align: left; }
+.account-name-edit > span { min-width: 0; display: grid; gap: 2px; }
+.account-name-edit strong { max-width: 205px; overflow: hidden; font-size: 11px; font-weight: 400; text-overflow: ellipsis; }
+.account-name-edit small { color: #666b77; font-size: 10px; }
+.account-name-edit > svg,.account-value-line button,.account-cell-pencil { opacity: 0; color: #3862ef; }
+.crm-accounts-table-wrap tbody tr.account-row-selected .account-name-edit > svg,.crm-accounts-table-wrap tbody tr.account-row-selected .account-value-line button,.crm-accounts-table-wrap tbody tr.account-row-selected .account-cell-pencil { opacity: 1; }
+.crm-accounts-table-wrap tbody tr.account-row-selected { background: #f1f3f9; }
+.crm-accounts-table-wrap tbody tr { cursor: pointer; }
+.account-name-edit input { width: 190px; height: 30px; padding: 4px 7px; border: 1px solid #8fa2ed; border-radius: 4px; font: inherit; }
+.account-cell-edit { min-width: 175px; }
+.account-value-line { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+.account-phone-display { display: inline-flex; align-items: center; gap: 5px; }
+.country-flag-icon { width: 38px; height: 25px; flex: 0 0 38px; display: inline-block !important; overflow: hidden; opacity: 1 !important; visibility: visible !important; border: 1px solid #aeb7c9; border-radius: 3px; background: #fff; box-shadow: 0 1px 3px #252a3840; vertical-align: middle; }
+.account-value-line button { display: grid; place-items: center; padding: 3px; border: 0; background: transparent; }
+.account-cell-pencil { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); padding: 4px; border: 0; background: #fff; }
+.account-owner { display: inline-flex; align-items: center; gap: 9px; color: #fff; }
+.account-owner > span:first-child { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #e7e8eb; font-size: 12px; }
+.account-owner > span:last-child { color: #3e424b; }
+.account-tags { display: flex; gap: 5px; }
+.account-tags span { padding: 5px 10px; border-radius: 15px; font-size: 10px; }
+.tag-red { color: #ed4439; background: #ffebe7; }.tag-purple { color: #9a25ad; background: #f6e6fa; }.tag-pink { color: #e84678; background: #ffe6ef; }.tag-green { color: #168b43; background: #e1f3e9; }.tag-olive { color: #5e9d19; background: #edf5df; }.tag-blue { color: #4678bc; background: #edf3fb; }
+.crm-accounts-table-wrap > footer { min-height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 25px; padding: 0 12px; color: #8290b2; font-size: 11px; }
+.crm-accounts-table-wrap > footer select { min-width: 67px; padding: 7px; border: 0; border-radius: 5px; color: #555a66; background: #f1f2f7; }
+.crm-inline-editor { position: absolute; z-index: 30; top: 31px; left: 4px; width: min(410px,calc(100vw - 100px)); padding: 11px; border: 1px solid #e1e5ee; border-radius: 4px; background: #fff; box-shadow: 0 5px 15px #20243a2a; white-space: normal; }
+.crm-inline-editor > strong { display: block; margin: 0 0 8px; font-size: 12px; font-weight: 400; }
+.account-editor-row { display: grid; grid-template-columns: minmax(0,1fr) 130px 22px; align-items: center; gap: 6px; margin-bottom: 5px; }
+.account-editor-row > input,.account-editor-row select,.country-phone { height: 38px; min-width: 0; padding: 0 8px; border: 0; border-radius: 5px; color: #444853; background: #f1f2f7; font: inherit; font-size: 11px; }
+.account-editor-row > input { width: 100%; }
+.account-editor-row > select { width: 100%; }
+.account-editor-row > button { display: grid; place-items: center; padding: 3px; border: 0; color: #8190b5; background: transparent; }
+.country-phone { display: flex; align-items: center; gap: 4px; padding: 0 7px; }
+.country-phone > .country-flag-icon { width: 32px; height: 21px; flex: 0 0 32px; }
+.country-phone select { width: 70px; flex: 0 0 70px; padding: 0 2px; border: 0; color: #454954; background: transparent; font: inherit; font-size: 10px; }
+.country-phone input { width: 100%; min-width: 0; padding: 8px 4px; border: 0; outline: 0; color: #444853; background: transparent; font: inherit; font-size: 11px; }
+.editor-add-line { display: inline-flex; align-items: center; gap: 4px; padding: 6px 0; border: 0; color: #315df5; background: transparent; font-size: 11px; }
+.crm-inline-buttons { display: flex; justify-content: flex-end; gap: 6px; margin-top: 5px; }
+.crm-inline-buttons button { width: 36px; height: 34px; display: grid; place-items: center; border: 1px solid #dfe3ed; border-radius: 4px; color: #8290b2; background: #fff; }
+.crm-inline-buttons button:last-child { border-color: #3862ef; color: #fff; background: #3862ef; }
+.crm-account-create-backdrop { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; background: #171a293d; }
+.crm-account-create { width: min(440px,calc(100vw - 30px)); display: grid; gap: 16px; padding: 20px; border-radius: 6px; background: #fff; box-shadow: 0 15px 45px #20243a30; }
+.crm-account-create header,.crm-account-create footer { display: flex; align-items: center; justify-content: space-between; }
+.crm-account-create h2 { margin: 0; font-size: 18px; font-weight: 500; }
+.crm-account-create header button { border: 0; color: #8290b2; background: transparent; }
+.crm-account-create label { display: grid; gap: 7px; color: #5d6270; font-size: 12px; }
+.crm-account-create input,.crm-account-create select { height: 38px; padding: 0 10px; border: 1px solid #dfe3ed; border-radius: 4px; background: #fff; }
+.crm-account-create footer { justify-content: flex-end; gap: 12px; }
+.crm-account-create footer button:first-child { padding: 9px; border: 0; color: #565b67; background: transparent; }
+.crm-account-create .crm-create-button { min-height: 35px; padding: 0 16px; }
+@media(max-width:900px) { .crm-accounts-page { margin: -22px -18px -44px; }.crm-accounts-header { padding: 0 16px; }.crm-accounts-tools { padding: 0 14px; }.crm-accounts-table-wrap { margin: 0 14px; } }
+@media(max-width:620px) { .crm-accounts-page { margin: -20px -14px -32px; }.crm-accounts-header { min-height: 70px; padding: 0 11px; }.crm-accounts-header h1 { font-size: 19px; }.crm-accounts-header nav { gap: 13px; }.crm-accounts-actions { gap: 5px; }.crm-accounts-tools { flex-wrap: wrap; padding: 10px; }.crm-account-search { flex: 1; width: auto; }.crm-accounts-tools-right { width: 100%; justify-content: flex-end; }.crm-accounts-table-wrap { margin: 0 10px; }.crm-inline-editor { width: min(370px,calc(100vw - 82px)); }.account-editor-row { grid-template-columns: minmax(0,1fr) 105px 20px; } }

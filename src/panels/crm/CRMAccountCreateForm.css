@@ -1,0 +1,40 @@
+.crm-new-account-backdrop { position: fixed; z-index: 70; inset: 0; display: flex; justify-content: flex-end; background: #151a2830; }
+.crm-new-account-drawer { width: min(800px,calc(100vw - 70px)); height: 100%; display: flex; flex-direction: column; border-left: 1px solid #dfe3ed; background: #fff; box-shadow: -8px 0 28px #20243a1c; }
+.crm-new-account-drawer > header { min-height: 62px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-bottom: 1px solid #e1e5ee; }
+.crm-new-account-drawer > header > button { width: 30px; height: 30px; display: grid; place-items: center; margin-left: -10px; border: 1px solid #dfe3ed; border-radius: 50%; color: #8190b5; background: #fff; }
+.crm-new-account-drawer > header h2 { margin: 0; color: #3f424c; font-size: 22px; font-weight: 400; }
+.crm-new-account-scroll { flex: 1; overflow: auto; display: grid; align-content: start; gap: 17px; padding: 22px 24px 30px; }
+.crm-new-account-scroll label { min-width: 0; display: grid; gap: 8px; color: #41454f; font-size: 12px; }
+.crm-new-account-scroll label b { color: #e64659; }
+.crm-new-account-scroll input:not([type=checkbox]):not([type=file]),.crm-new-account-scroll select,.crm-new-account-scroll textarea { width: 100%; min-width: 0; min-height: 40px; padding: 8px 11px; border: 0; border-radius: 5px; outline-color: #879cf1; color: #424650; background: #f1f2f7; font: inherit; font-size: 12px; }
+.crm-new-account-scroll textarea { min-height: 120px; resize: vertical; }
+.new-account-three-cols { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.new-account-contact-fields { display: grid; gap: 8px; }
+.new-account-contact-fields > label { margin-bottom: 2px; }
+.new-account-value-row { display: grid; grid-template-columns: minmax(0,1fr) 130px 24px; align-items: center; gap: 5px; }
+.new-account-value-row > input,.new-account-value-row > select { min-height: 40px; padding: 8px 11px; border: 0; border-radius: 5px; color: #424650; background: #f1f2f7; font: inherit; font-size: 12px; }
+.new-account-value-row > button { display: grid; place-items: center; padding: 4px; border: 0; color: #8190b5; background: transparent; }
+.new-account-phone { min-width: 0; min-height: 40px; display: flex !important; align-items: center; gap: 6px !important; padding: 0 8px; border-radius: 5px; background: #f1f2f7; }
+.new-account-flag { width: 25px; height: 17px; flex: 0 0 25px; border: 1px solid #bcc3d1; border-radius: 2px; background: #fff; }
+.new-account-phone select { width: 75px !important; flex: 0 0 75px; min-height: 28px !important; padding: 0 2px !important; background: transparent !important; font-size: 10px !important; }
+.new-account-phone input { min-width: 0; flex: 1; min-height: 28px !important; padding: 0 3px !important; border: 0 !important; outline: 0 !important; background: transparent !important; }
+.new-account-link { width: fit-content; display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; border: 0; color: #315df5; background: transparent; text-align: left; font: inherit; font-size: 12px; }
+.new-account-tabs { display: flex; gap: 23px; overflow-x: auto; margin-top: 5px; border-bottom: 1px solid #e1e5ee; }
+.new-account-tabs button { min-height: 38px; flex: 0 0 auto; padding: 0 1px; border: 0; border-bottom: 2px solid transparent; color: #8290b2; background: transparent; font-size: 12px; }
+.new-account-tabs button.active { border-bottom-color: #3862ef; color: #373a44; }
+.new-account-extra { display: grid; gap: 16px; }
+.new-account-extra > label { gap: 8px; }
+.new-account-tag-editor { min-height: 40px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 4px 8px; border-radius: 5px; background: #f1f2f7; }
+.new-account-tag-editor input { width: 140px !important; min-height: 30px !important; padding: 4px !important; background: transparent !important; }
+.new-account-tag-editor > button { padding: 5px 8px; border: 0; border-radius: 12px; color: #5167b9; background: #e5eaff; font-size: 11px; }
+.new-account-file { position: relative; width: fit-content; min-height: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid #bdc9fb; border-radius: 4px; color: #315df5; cursor: pointer; }
+.new-account-file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.new-account-file + small { color: #79839b; font-size: 11px; }
+.new-account-addresses { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.new-account-addresses fieldset { display: grid; gap: 14px; padding: 16px; border: 1px solid #e1e5ee; border-radius: 5px; }
+.new-account-addresses legend { padding: 0 5px; color: #8290b2; font-size: 12px; }
+.new-account-social-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.crm-new-account-drawer > footer { min-height: 58px; display: flex; align-items: center; gap: 18px; padding: 10px 24px; border-top: 1px solid #e1e5ee; box-shadow: 0 -4px 15px #20243a0c; }
+.crm-new-account-drawer > footer button { min-height: 36px; padding: 0 15px; border: 0; border-radius: 4px; color: #555a66; background: transparent; font-size: 12px; }
+.crm-new-account-drawer > footer .new-account-save { display: inline-flex; align-items: center; gap: 6px; color: #fff; background: #3862ef; }
+@media(max-width:620px) { .crm-new-account-drawer { width: 100vw; }.crm-new-account-scroll { padding: 18px 14px 24px; }.new-account-three-cols { grid-template-columns: 1fr; gap: 12px; }.new-account-addresses,.new-account-social-grid { grid-template-columns: 1fr; }.new-account-tabs { gap: 15px; }.new-account-value-row { grid-template-columns: minmax(0,1fr) 100px 20px; } }

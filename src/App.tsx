@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Bell,
-  BookOpen,
+  Bot,
   BriefcaseBusiness,
   ContactRound,
   CircleHelp,
@@ -26,9 +26,15 @@ import {
 } from 'lucide-react'
 import tourImage from './assets/flowlu-tour.png'
 import ProfileSettings from './ProfileSettings'
-import BusinessAnalytics from './BusinessAnalytics'
+import BusinessAnalytics from './panels/home/BusinessAnalytics'
 import InviteUserPanel from './InviteUserPanel'
 import ApplicationsSettings from './ApplicationsSettings'
+import ChatbotWidget from './ChatbotWidget'
+import TaskWorkspace from './panels/tasks/TaskWorkspace'
+import CRMWorkspace from './panels/crm/CRMWorkspace'
+import ModuleWorkspace from './panels/ModuleWorkspace'
+import './TourVideo.css'
+import './TourVideoLinks.css'
 import './App.css'
 
 const sideItems = [
@@ -37,20 +43,19 @@ const sideItems = [
   { label: 'CRM', icon: Filter },
   { label: 'Proyectos', icon: FolderKanban },
   { label: 'Grupos', icon: Network },
-  { label: 'Base de\nconocimientos', icon: BookOpen },
   { label: 'Equipo', icon: Users },
   { label: 'Finanzas', icon: Wallet },
   { label: 'Procesos de\nnegocio', icon: BriefcaseBusiness },
   { label: 'Documentos', icon: FileText },
-  { label: 'Más', icon: Grid2X2 },
+  { label: 'Chatbot', icon: Bot },
 ]
 
 const setupSteps = [
   { title: 'Configura tu cuenta', description: 'Agrega tus datos personales a tu perfil, sube tu foto y personaliza la apariencia de tu cuenta.', button: 'Completa tu perfil' },
   { title: 'Invita a tus colegas', description: 'Envía invitaciones a tus compañeros y configura los permisos. Determina a qué deben acceder exactamente tus compañeros de equipo en el portal.', button: 'Añadir más usuarios' },
-  { title: 'Instalar aplicaciones adicionales', description: 'Maximiza las capacidades de Flowlu incorporando módulos adicionales a tu cuenta. Siempre puedes desactivar los complementos que no necesites.', button: 'Ver todas las aplicaciones' },
+  { title: 'Instalar aplicaciones adicionales', description: 'Maximiza las capacidades de CRM incorporando módulos adicionales a tu cuenta. Siempre puedes desactivar los complementos que no necesites.', button: 'Ver todas las aplicaciones' },
   { title: 'Importa tus datos', description: 'Utilice la importación CSV para cargar su base de datos de clientes.', button: 'Cargar contactos' },
-  { title: 'Crea tu primer proyecto', description: 'Sumérgete en la gestión eficaz de proyectos con Flowlu. Incluye a tu equipo en los proyectos en curso, delega tareas con facilidad, haz un seguimiento de la carga de trabajo y planifica el presupuesto.', button: 'Crear un nuevo proyecto' },
+  { title: 'Crea tu primer proyecto', description: 'Sumérgete en la gestión eficaz de proyectos con CRM. Incluye a tu equipo en los proyectos en curso, delega tareas con facilidad, haz un seguimiento de la carga de trabajo y planifica el presupuesto.', button: 'Crear un nuevo proyecto' },
 ]
 
 const resources = [
@@ -78,11 +83,15 @@ function QrPattern({ variant }: { variant: number }) {
 
 function App() {
   const [active, setActive] = useState('Inicio')
+  const [openCrmReports, setOpenCrmReports] = useState(false)
+  useEffect(() => { if (active !== 'CRM') setOpenCrmReports(false) }, [active])
   const [tab, setTab] = useState('Panel de bienvenida')
   const [searchOpen, setSearchOpen] = useState(false)
   const [showProfileSettings, setShowProfileSettings] = useState(false)
   const [inviteOpen, setInviteOpen] = useState(false)
   const [applicationsOpen, setApplicationsOpen] = useState(false)
+  const [chatbotOpen, setChatbotOpen] = useState(false)
+  const [videoOpen, setVideoOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const [appRenderDate, setAppRenderDate] = useState(() => new Date())
   const [calendarOpen, setCalendarOpen] = useState(false)
@@ -116,7 +125,7 @@ function App() {
         <a className="flowlu-brand" href="#inicio" onClick={() => setActive('Inicio')}><span className="crm-brand-icon"><ContactRound size={23} strokeWidth={2} /></span><span>CRM Company</span></a>
         <button className="global-icon add-global" aria-label="Crear" onClick={() => inform('¿Qué quieres crear?')}><Plus size={21} /></button>
         <button className="global-icon search-global" aria-label="Buscar" onClick={() => setSearchOpen((open) => !open)}><Search size={19} /></button>
-        {searchOpen && <input className="global-search-input" autoFocus placeholder="Buscar en Flowlu..." onKeyDown={(event) => { if (event.key === 'Escape') setSearchOpen(false) }} />}
+        {searchOpen && <input className="global-search-input" autoFocus placeholder="Buscar en CRM..." onKeyDown={(event) => { if (event.key === 'Escape') setSearchOpen(false) }} />}
         <div className="global-spacer" />
         <button className="date-display" aria-label={`${weekDay} ${day}`} aria-expanded={calendarOpen} onClick={() => setCalendarOpen((open) => !open)}><span>{weekDay}</span><strong>{day}</strong></button>
         <button className="visit-link" onClick={() => setCalendarOpen((open) => !open)}>Visitar el sitio de construcción<small>+{todaysEvents.length} eventos</small></button>
@@ -129,42 +138,44 @@ function App() {
       </header>
 
       <aside className="side-rail" aria-label="Módulos">
-        <nav>{sideItems.map(({ label, icon: Icon }) => <button key={label} className={`rail-item ${!showProfileSettings && !applicationsOpen && active === label.replace('\n', ' ') ? 'rail-active' : ''}`} onClick={() => { setApplicationsOpen(false); setShowProfileSettings(false); setActive(label.replace('\n', ' ')); if (label !== 'Inicio') inform(`${label.replace('\n', ' ')} estará disponible en este espacio.`) }}><Icon size={21} strokeWidth={2.1} /><span>{label.split('\n').map((part) => <span key={part}>{part}</span>)}</span></button>)}</nav>
+        <nav>{sideItems.map(({ label, icon: Icon }) => <button key={label} className={`rail-item ${label === 'Chatbot' ? chatbotOpen ? 'rail-active' : '' : !showProfileSettings && !applicationsOpen && active === label.replace('\n', ' ') ? 'rail-active' : ''}`} onClick={() => { setApplicationsOpen(false); setShowProfileSettings(false); if (label === 'Chatbot') { setChatbotOpen(true); return } setChatbotOpen(false); setActive(label.replace('\n', ' ')) }}><Icon size={21} strokeWidth={2.1} /><span>{label.split('\n').map((part) => <span key={part}>{part}</span>)}</span></button>)}</nav>
         <button className="rail-lightning" aria-label="Acceso rápido" onClick={() => inform('Accesos rápidos')}><span>ϟ</span></button>
       </aside>
 
       <main className="workspace">
-        <div className="page-toolbar">
+        {active !== 'Inicio' && active !== 'CRM' && active !== 'Proyectos' && active !== 'Grupos' && active !== 'Equipo' && active !== 'Finanzas' && active !== 'Procesos de negocio' && active !== 'Documentos' && <div className="page-toolbar">
           <h1>{showProfileSettings ? 'Eleyas' : active}</h1>
-          {!showProfileSettings && <><div className="dashboard-tabs"><button className={tab === 'Panel de bienvenida' ? 'tab-active' : ''} onClick={() => setTab('Panel de bienvenida')}>Panel de bienvenida</button><button className={tab === 'Análisis de mi negocio' ? 'tab-active' : ''} onClick={() => setTab('Análisis de mi negocio')}>Análisis de mi negocio</button><button className="tab-plus" aria-label="Añadir panel" onClick={() => inform('Nuevo panel')}><Plus size={18} /></button></div><div className="toolbar-actions"><button className="add-widget" onClick={() => inform('Selecciona los widgets que quieres agregar')}>Agregar widget</button><button className="toolbar-more" aria-label="Más opciones" onClick={() => inform('Opciones del panel')}><MoreVertical size={19} /></button></div></>}
-        </div>
+          {!showProfileSettings && active !== 'Tareas' && <><div className="dashboard-tabs"><button className={tab === 'Panel de bienvenida' ? 'tab-active' : ''} onClick={() => setTab('Panel de bienvenida')}>Panel de bienvenida</button><button className={tab === 'Análisis de mi negocio' ? 'tab-active' : ''} onClick={() => setTab('Análisis de mi negocio')}>Análisis de mi negocio</button><button className="tab-plus" aria-label="Añadir panel" onClick={() => inform('Nuevo panel')}><Plus size={18} /></button></div><div className="toolbar-actions"><button className="add-widget" onClick={() => inform('Selecciona los widgets que quieres agregar')}>Agregar widget</button><button className="toolbar-more" aria-label="Más opciones" onClick={() => inform('Opciones del panel')}><MoreVertical size={19} /></button></div></>}
+        </div>}
 
-        {showProfileSettings ? <ProfileSettings onNotify={inform} /> : tab === 'Análisis de mi negocio' ? <BusinessAnalytics onNotify={inform} /> : <div className="dashboard-grid">
+        {active === 'CRM' && !showProfileSettings ? <CRMWorkspace onNotify={inform} initialSection={openCrmReports ? "Informes" : undefined} /> : active === 'Tareas' && !showProfileSettings ? <TaskWorkspace onNotify={inform} /> : !showProfileSettings && active !== 'Inicio' ? <ModuleWorkspace panel={active} onNotify={inform} onOpenReports={() => { setOpenCrmReports(true); setActive("CRM") }} /> : showProfileSettings ? <ProfileSettings onNotify={inform} /> : tab === 'Análisis de mi negocio' ? <BusinessAnalytics onNotify={inform} /> : <div className="dashboard-grid">
           <section className="welcome-card">
             <button className="widget-grip" aria-label="Mover widget"><Grid2X2 size={13} /></button>
-            <h2>Bienvenido a Flowlu</h2>
-            <p className="welcome-intro">Flowlu está diseñado para transformar la forma en que gestionas tu negocio. Aquí tienes unos sencillos pasos para empezar</p>
+            <h2>Bienvenido a CRM</h2>
+            <p className="welcome-intro">CRM está diseñado para transformar la forma en que gestionas tu negocio. Aquí tienes unos sencillos pasos para empezar</p>
             <div className="setup-list">{setupSteps.map((step, index) => <article className="setup-step" key={step.title}><span className="step-number">{index + 1}</span><div className="step-content"><h3>{step.title}</h3><p>{step.description}</p><button onClick={() => { if (step.button === 'Completa tu perfil') setShowProfileSettings(true); else if (step.button === 'Añadir más usuarios') setInviteOpen(true); else if (step.button === 'Ver todas las aplicaciones') setApplicationsOpen(true); else inform(step.button) }}>{step.button}</button></div></article>)}</div>
             <section className="resources-section"><h2>Recursos</h2><div className="resource-grid">{resources.map((resource) => <article className="resource-card" key={resource.title}><button className="resource-open" aria-label={`Abrir ${resource.title}`} onClick={() => inform(resource.title)}><span>↗</span></button><h3>{resource.title}</h3><ul>{resource.links.map((link) => <li key={link}><button onClick={() => inform(link)}>{link}</button></li>)}</ul></article>)}</div></section>
           </section>
 
           <aside className="widget-column">
             <article className="tour-widget">
-              <img src={tourImage} alt="Asesor de Flowlu mostrando el producto" />
+              <img src={tourImage} alt="Asesor de CRM mostrando el producto" />
               <div className="tour-shade" />
-              <h2>Tour en vídeo de Flowlu</h2>
+              <h2>Tour en vídeo de CRM</h2>
               <button className="widget-grip" aria-label="Mover widget"><Grid2X2 size={13} /></button>
-              <button className="watch-button" onClick={() => inform('El tour en vídeo estará disponible próximamente')}><Play size={13} fill="currentColor" /> Ver vídeo</button>
+              <button className="watch-button" onClick={() => setVideoOpen(true)}><Play size={13} fill="currentColor" /> Ver vídeo</button>
             </article>
             <article className="live-widget"><button className="widget-grip" aria-label="Mover widget"><Grid2X2 size={13} /></button><h2>Demo del producto en vivo</h2><div className="live-art"><div className="people-stack"><span className="person person-one">J</span><span className="person person-two">M</span><span className="person person-three">A</span></div><span className="video-orb"><Video size={30} fill="white" /></span><i className="live-notification" /></div><button className="subtle-button" onClick={() => inform('Reserva tu plaza para la demo')}>Reserva tu plaza</button></article>
-            <article className="mobile-widget"><button className="widget-grip" aria-label="Mover widget"><Grid2X2 size={13} /></button><h2>Aplicación móvil Flowlu</h2><div className="qr-pair"><div><QrPattern variant={0} /><b>●</b></div><div><QrPattern variant={1} /><b>◉</b></div></div><div className="phone-mock"><div className="phone-island" /><div className="phone-status">9:41 <span>▮ ▴ ▰</span></div><div className="phone-user"><span>👩🏻</span><strong>Widgets</strong><span>•••</span></div><div className="phone-card"><small>September</small><strong>$ 213,615</strong><div className="phone-progress"><i /></div><div className="phone-stats"><span>Income<br /><b>$ 289,373</b></span><span>Expenses<br /><b>$ 75,758</b></span></div></div><div className="phone-task">My tasks <b>204</b><span>＋</span></div></div><div className="store-badge"><Smartphone size={21} /><span><br />Android</span></div></article>
+            <article className="mobile-widget"><button className="widget-grip" aria-label="Mover widget"><Grid2X2 size={13} /></button><h2>Aplicación móvil CRM</h2><div className="qr-pair"><div><QrPattern variant={0} /><b>●</b></div><div><QrPattern variant={1} /><b>◉</b></div></div><div className="phone-mock"><div className="phone-island" /><div className="phone-status">9:41 <span>▮ ▴ ▰</span></div><div className="phone-user"><span>👩🏻</span><strong>Widgets</strong><span>•••</span></div><div className="phone-card"><small>September</small><strong>$ 213,615</strong><div className="phone-progress"><i /></div><div className="phone-stats"><span>Income<br /><b>$ 289,373</b></span><span>Expenses<br /><b>$ 75,758</b></span></div></div><div className="phone-task">My tasks <b>204</b><span>＋</span></div></div><div className="store-badge"><Smartphone size={21} /><span><br />Android</span></div></article>
           </aside>
         </div>}
-        <footer className="workspace-footer"><span>Flowlu · Espacio de trabajo</span><button onClick={() => inform('Más información')}>Ayuda <CircleHelp size={13} /></button></footer>
+        <footer className="workspace-footer"><span>CRM · Espacio de trabajo</span><button onClick={() => inform('Más información')}>Ayuda <CircleHelp size={13} /></button></footer>
       </main>
       {notice && <div className="toast" role="status">{notice}<button aria-label="Cerrar" onClick={() => setNotice('')}><X size={14} /></button></div>}
       {inviteOpen && <InviteUserPanel onClose={() => setInviteOpen(false)} onNotify={inform} />}
       {applicationsOpen && <ApplicationsSettings onClose={() => setApplicationsOpen(false)} onNotify={inform} />}
+      {chatbotOpen && <ChatbotWidget onClose={() => setChatbotOpen(false)} />}
+      {videoOpen && <div className="tour-video-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setVideoOpen(false) }}><section role="dialog" aria-modal="true" aria-label="Tour en vídeo de CRM"><header><h2>Tour en vídeo de CRM</h2><a href="https://www.youtube.com/watch?v=YSb7wuel69A" target="_blank" rel="noreferrer">Abrir en YouTube</a><button aria-label="Cerrar vídeo" onClick={() => setVideoOpen(false)}><X size={20} /></button></header><iframe src={`https://www.youtube.com/embed/YSb7wuel69A?autoplay=1&rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`} title="Aprende a usar el CRM de HubSpot" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" loading="eager" allowFullScreen /></section></div>}
     </div>
   )
 }

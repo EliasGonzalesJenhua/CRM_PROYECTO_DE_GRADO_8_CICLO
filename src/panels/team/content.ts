@@ -1,0 +1,1 @@
+export default { title: 'Equipo', description: 'Personas, responsabilidades y disponibilidad del equipo.', action: 'Invitar usuario', stats: [['Integrantes', '12'], ['Disponibles', '9'], ['Invitaciones pendientes', '1']], items: [['Eleyas Gonzales', 'Administrador · Dirección'], ['María Torres', 'Arquitecta · Diseño'], ['Carlos Rojas', 'Compras · Adquisiciones']] }
